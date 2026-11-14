@@ -11,15 +11,12 @@ import (
 	"github.com/Archibald1948/upcheck/internal/config"
 )
 
-// httpMonitor 는 http 타입 모니터를 만든다.
 func httpMonitor(name, target string) config.Monitor {
 	return config.Monitor{
 		Name: name, Type: config.TypeHTTP, Target: target,
 		TimeoutMS: 2000, ExpectedStatus: 200,
 	}
 }
-
-// ─────────────── 디스패치 ───────────────
 
 func TestCheckerSupportsAllTypes(t *testing.T) {
 	c := New()
@@ -74,8 +71,6 @@ func TestCheckFillsCommonFields(t *testing.T) {
 		t.Errorf("CheckedAt 이 UTC 가 아니다: %v", res.CheckedAt)
 	}
 }
-
-// ─────────────── http ───────────────
 
 func TestHTTPOK(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -176,8 +171,6 @@ func TestHTTPTimeout(t *testing.T) {
 	}
 }
 
-// TestHTTPCancelledContext 는 부모 context 취소(= Ctrl+C)가
-// 진행 중인 요청을 즉시 끊는지 확인한다.
 func TestHTTPCancelledContext(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		select {
@@ -242,8 +235,6 @@ func TestHTTPReusesClient(t *testing.T) {
 		t.Error("Prober 가 매번 새로 만들어진다")
 	}
 }
-
-// ─────────────── 공통 ───────────────
 
 func TestClassifyErr(t *testing.T) {
 	orig := errors.New("원본 에러")
