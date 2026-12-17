@@ -1,11 +1,4 @@
 // Command slowserver — 일부러 느리게 응답하는 로컬 테스트 서버.
-//
-//	/slow        설정된 delay 만큼 기다렸다가 200 OK
-//	/slow?ms=500 이번 요청만 500ms 지연
-//	/flaky       3초 주기로 200 <-> 503 을 오간다
-//	/status/503  지정한 상태 코드를 그대로 반환
-//	/stats       동시성 통계 (JSON)
-//	/stats/reset 통계 초기화
 package main
 
 import (
