@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-#   ./scripts/gen-bench-config.sh 50 > configs/bench-50.yaml
 set -euo pipefail
 n="${1:-50}"
 echo "# 벤치마크용 설정 — 로컬 slowserver 를 향한 모니터 ${n}개"
