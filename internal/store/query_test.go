@@ -6,8 +6,6 @@ import (
 	"time"
 )
 
-// TestUptimeExactAcrossSeam 은 롤업 구간과 원본 구간을 이어 붙인 업타임이
-// 원본만으로 센 값과 **정확히** 같은지 본다.
 func TestUptimeExactAcrossSeam(t *testing.T) {
 	s := openTest(t)
 	ctx := context.Background()
@@ -126,8 +124,6 @@ func TestLatencyExactWhenRawAvailable(t *testing.T) {
 	}
 }
 
-// TestLatencyMarkedApproxAfterRollup 은 롤업 구간이 섞이면
-// Approx 가 true 로 표시되는지 본다.
 func TestLatencyMarkedApproxAfterRollup(t *testing.T) {
 	s := openTest(t)
 	ctx := context.Background()
@@ -154,8 +150,6 @@ func TestLatencyMarkedApproxAfterRollup(t *testing.T) {
 	t.Logf("근사 p50=%v p95=%v (표본 %d)", lat.P50, lat.P95, lat.Samples)
 }
 
-// TestLatencyIgnoresFailedChecks 는 실패한 체크의 시간이
-// 백분위수에 섞이지 않는지 본다.
 func TestLatencyIgnoresFailedChecks(t *testing.T) {
 	s := openTest(t)
 	ctx := context.Background()
@@ -248,8 +242,6 @@ func TestSummary(t *testing.T) {
 	}
 }
 
-// TestLatencyWeightsBySuccessfulSamples 는 롤업 칸을 합칠 때
-// 성공한 체크 수로 가중하는지 본다.
 func TestLatencyWeightsBySuccessfulSamples(t *testing.T) {
 	s := openTest(t)
 	ctx := context.Background()
@@ -292,8 +284,6 @@ func TestLatencyWeightsBySuccessfulSamples(t *testing.T) {
 	}
 }
 
-// TestLatencyExactWhileRawRetained 는 롤업이 끝났더라도 원본이 아직
-// 구간을 다 덮고 있으면 정확한 값을 내는지 본다.
 func TestLatencyExactWhileRawRetained(t *testing.T) {
 	s := openTest(t)
 	ctx := context.Background()
@@ -324,8 +314,6 @@ func TestLatencyExactWhileRawRetained(t *testing.T) {
 	}
 }
 
-// TestLatencyApproxWhenRawPruned 는 원본이 정리된 구간이 섞이면
-// 여전히 근사로 표시하는지 본다.
 func TestLatencyApproxWhenRawPruned(t *testing.T) {
 	s := openTest(t)
 	ctx := context.Background()
