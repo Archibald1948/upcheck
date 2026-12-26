@@ -11,7 +11,6 @@ import styles from "./page.module.css";
 export default async function StatusPage() {
   const [status, incidents] = await Promise.all([getStatus(), getIncidents(8)]);
 
-  // 모니터 수만큼 요청이 나간다.
   const histories = await Promise.all(status.monitors.map((m) => getHistory(m.id, 90)));
 
   const overall = OVERALL[status.overall];
