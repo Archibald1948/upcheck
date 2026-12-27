@@ -1,4 +1,3 @@
-// Command slowserver — 일부러 느리게 응답하는 로컬 테스트 서버.
 package main
 
 import (
