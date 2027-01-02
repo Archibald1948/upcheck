@@ -1,4 +1,3 @@
-// Command upcheck — 가용성 모니터링 데몬.
 package main
 
 import (
@@ -179,7 +178,6 @@ type daemonOpts struct {
 	metrics    *metrics.Metrics
 }
 
-// runHealthcheck 은 운영 서버의 /readyz 를 찔러 보고 종료 코드로 답한다.
 func runHealthcheck(adminAddr string) error {
 	if adminAddr == "" {
 		return fmt.Errorf("-healthcheck 에는 -admin 주소가 필요하다")
